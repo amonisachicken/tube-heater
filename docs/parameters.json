@@ -1,0 +1,47 @@
+{
+  "schema": "tube-heater/parameters/v1",
+  "status": "ui-only; no DSP bridge yet",
+  "parameters": [
+    {
+      "id": "gain",
+      "label": "GAIN",
+      "type": "float",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "display": "0..100, OFF at 0",
+      "ui_default": "50"
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "type": "float",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "display": "0..10",
+      "ui_default": "5"
+    },
+    {
+      "id": "hi_pass",
+      "label": "HI-PASS",
+      "type": "enum",
+      "values": ["FLAT", "50", "100", "250", "500", "750", "1k", "1k5", "2k", "3k"],
+      "default": 0
+    },
+    {
+      "id": "voltage_300",
+      "label": "VOLTAGE",
+      "type": "bool",
+      "default": true,
+      "values": {"true": "300V", "false": "120V"}
+    },
+    {
+      "id": "tube_model",
+      "label": "TUBE MODEL",
+      "type": "enum",
+      "values": ["12AX7", "12AY7", "12AU7", "12AT7"],
+      "default": 0
+    }
+  ]
+}
