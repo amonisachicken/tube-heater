@@ -13,6 +13,7 @@
 # Release artifacts
 *.7z
 *.tar.gz
+*.tar.xz
 *.zip
 *.dmg
 

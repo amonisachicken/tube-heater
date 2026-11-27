@@ -15,12 +15,19 @@ The latest binaries are attached to the GitHub release:
 
 | Platform | Package | Formats |
 |---|---|---|
-| macOS 11+ (universal `x86_64 + arm64`) | `TubeHeater-*-macOS-universal.tar.gz` | AUv2, VST3, CLAP |
+| macOS 11+ (universal `x86_64 + arm64`) | `TubeHeater-*-macOS-universal.tar.xz` | AUv2, VST3, CLAP |
 | Windows 10/11 x64 | `TubeHeater-*-Windows-x64.7z` | VST3, CLAP |
-| Linux x86_64 | `TubeHeater-*-Linux-x86_64.tar.gz` | VST3, CLAP |
+| Linux x86_64 | `TubeHeater-*-Linux-x86_64.tar.xz` | VST3, CLAP |
 
-Each archive contains an install script and a README. Re-scan plugins after
-installing/restarting the DAW.
+macOS/Linux packages are `.tar.xz` (LZMA2); Windows uses `.7z`. Each archive
+contains an install script and a README. Extract with:
+
+```bash
+tar -xJf TubeHeater-*.tar.xz    # macOS / Linux
+7z x TubeHeater-*.7z            # Windows
+```
+
+Re-scan plugins after installing/restarting the DAW.
 
 ## Features
 
