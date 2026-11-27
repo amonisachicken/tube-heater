@@ -7,7 +7,9 @@ Tube Heater models an 80-variant 12AX7 common-cathode stage (10 HI-PASS ×
 nonlinearity and 2×/4× polyphase oversampling. The editor is a hand-built iced
 GUI styled as a vintage test-bench instrument.
 
+![Tube Heater 12AU7 UI](gui/app/assets/spot/12AU7.webp)
 ![Tube Heater main UI](gui/previews/preview.png)
+![Tube Heater spot2d UI](gui/previews/spot2d_prototype.png)
 
 ## Downloads
 
