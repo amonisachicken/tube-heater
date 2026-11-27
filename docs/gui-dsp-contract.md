@@ -1,9 +1,10 @@
 # GUI ↔ DSP contract
 
-Status: GUI complete, DSP not started.
+Status: implemented. This document is retained as the GUI ↔ DSP contract.
 
-The GUI currently owns UI-only state in `gui/app/src/main.rs`. The DSP developer
-should define the audio engine first, then connect these five controls.
+The shipped plugin wires these five controls through
+`plugin/src/generated/params.rs` and `circuit/src/lib.rs`; the standalone
+`gui/app` remains the design source and keeps local UI state only.
 
 ## Controls
 

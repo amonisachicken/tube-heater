@@ -4,7 +4,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-if ! command -v cargo >/dev/null || ! command -v cargo-nih-plug >/dev/null 2>&1; then
+if ! command -v cargo >/dev/null; then
+  echo "需要 Rust/cargo" >&2
+  exit 1
+fi
+if ! command -v cargo-nih-plug >/dev/null 2>&1 && [ ! -x "$HOME/.cargo/bin/cargo-nih-plug" ]; then
   echo "需要 cargo-nih-plug：cargo install --git https://github.com/robbert-vdh/nih-plug.git --rev de42101 cargo-nih-plug --locked" >&2
   exit 1
 fi

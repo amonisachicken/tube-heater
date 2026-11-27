@@ -47,4 +47,5 @@ cargo run --release -- --picker
 - The source assembly is blockout-grade; no PCB, rear hardware or cut-outs.
 - K1/K3 tiles are body-only, and K2/toggle cross-shadows are baked at the base
   state. Arbitrary combinations are visual approximations.
-- Audio binding and plugin packaging are pending.
+- This standalone design app keeps local UI state only; the shipped plugin
+  uses the iced 0.14 port in `plugin/src/gui14/` and the nih-plug engine.
