@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[package]
+name = "tube-heater-circuit"
+description = "Tube Heater 的电路实现"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+rustomp-dsp = { workspace = true }
+
+[dev-dependencies]
+rustomp-oracle = { workspace = true }

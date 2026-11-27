@@ -1,4 +1,22 @@
+# Rust
+/target/
+/plugin/target/
 /gui/app/target/
+**/*.rs.bk
+
+# Generated / local build inputs
+/bundler.toml
+/.deps/
+/.build-tools/
+/dist/
+
+# Release artifacts
+*.7z
+*.tar.gz
+*.zip
+*.dmg
+
+# Editor/OS noise
+.DS_Store
 *.tmp
 *.bak
-.DS_Store

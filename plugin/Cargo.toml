@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[package]
+name = "tube-heater"
+description = "Tube Heater —— rustomp 插件（HONEYPIE EFFECTS）"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+name = "tube_heater"
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+rustomp-dsp = { workspace = true }
+tube-heater-circuit = { path = "../circuit" }
+nih_plug = { git = "https://github.com/robbert-vdh/nih-plug.git", rev = "de42101" }
+
+# Windows uses iced 0.14 through iced_baseview 0.6/baseview 0.4.2
+# (Win32 child window).
+[target.'cfg(target_os = "windows")'.dependencies]
+iced_baseview = { version = "0.6.0", default-features = false, features = [
+    "app-builder",
+    "wgpu",
+    "tiny-skia",
+    "crisp",
+    "web-colors",
+    "tokio",
+    "thread-pool",
+    "fira-sans",
+    "image",
+    "tracing",
+] }
+iced_futures = { version = "0.14", features = ["tokio"] }
+raw-window-handle = "0.6"
+
+# Linux uses iced 0.14 through iced_baseview 0.6/baseview 0.4.2 (patched
+# NSTimer frame loop in vendor/baseview; X11 child window).
+[target.'cfg(target_os = "linux")'.dependencies]
+iced_baseview = { version = "0.6.0", default-features = false, features = [
+    "app-builder",
+    "wgpu",
+    "tiny-skia",
+    "crisp",
+    "web-colors",
+    "tokio",
+    "thread-pool",
+    "fira-sans",
+    "image",
+    "tracing",
+    "x11",
+] }
+iced_futures = { version = "0.14", features = ["tokio"] }
+raw-window-handle = "0.6"
+
+# macOS uses iced 0.14 through iced_baseview 0.6/baseview 0.4.2 so the editor
+# can be embedded as an NSView child on the host's main thread. The vendored
+# baseview replaces the macOS 14 displayLinkWithTarget path with NSTimer so it
+# also works on macOS 12.
+[target.'cfg(target_os = "macos")'.dependencies]
+iced_baseview = { version = "0.6.0", default-features = false, features = [
+    "app-builder",
+    "wgpu",
+    "tiny-skia",
+    "crisp",
+    "web-colors",
+    "tokio",
+    "thread-pool",
+    "fira-sans",
+    "image",
+    "tracing",
+] }
+iced_futures = { version = "0.14", features = ["tokio"] }
+raw-window-handle = "0.6"
+
+# 界面阶段（S1d）再打开：nih_plug_egui + rustomp-gui
+
+[features]
+# 过采样策略由 src/adaptive.rs 在运行时按宿主采样率选择：
+# < 88.2 kHz 用 4×，>= 88.2 kHz 用 2×。延迟两者都是 15 样本。
+default = ["gui"]
+mono = []
+stereo = []
+# 有界面时打开（手写的 src/editor.rs 会被 plugin_impl.rs 的钩子调用）
+gui = []
+assert_process_allocs = ["nih_plug/assert_process_allocs"]

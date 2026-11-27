@@ -1,112 +1,139 @@
 # TUBE HEATER
 
-A hand-built iced GUI for a tube-saturation audio plugin, styled as a piece of
-vintage test-bench equipment. This repository contains the **GUI source and its
-build assets**; the DSP engine and VST3/CLAP packaging are not implemented here.
+**Circuit-level tube saturation — AU / VST3 / CLAP for macOS, Windows and Linux.**
+
+Tube Heater models an 80-variant 12AX7 common-cathode stage (10 HI-PASS ×
+2 plate voltages × 4 tube models) with Koren triode models, grid-current
+nonlinearity and 2×/4× polyphase oversampling. The editor is a hand-built iced
+GUI styled as a vintage test-bench instrument.
 
 ![Tube Heater main UI](gui/previews/preview.png)
 
-## Status
+## Downloads
 
-- GUI: complete review build
-- DSP bridge: not connected
-- VST3/CLAP packaging: pending
-- Platform exercised: Linux; the app uses iced 0.13 with the wgpu renderer
+The latest binaries are attached to the GitHub release:
 
-## Highlights
+| Platform | Package | Formats |
+|---|---|---|
+| macOS 11+ (universal `x86_64 + arm64`) | `TubeHeater-*-macOS-universal.tar.gz` | AUv2, VST3, CLAP |
+| Windows 10/11 x64 | `TubeHeater-*-Windows-x64.7z` | VST3, CLAP |
+| Linux x86_64 | `TubeHeater-*-Linux-x86_64.tar.gz` | VST3, CLAP |
 
-- Photographic redd17-04 panel, knobs, toggle and tube rendering
-- 4 tube models with animated frame loops and a hover picker
-- 101 GAIN states, 101 LEVEL states, 10 HI-PASS positions, 300V/120V toggle
-- Continuous 2D circuit spotlight:
-  - ambient/unlit and userlevel/lit schematic renders
-  - radial mask with a 30 px falloff and amber penumbra
-  - smooth mouse follow and nameplate click-point entry
-  - only the spotlight bounding box is recomposed each frame
+Each archive contains an install script and a README. Re-scan plugins after
+installing/restarting the DAW.
 
-![2D circuit spotlight](gui/previews/spot2d_prototype.png)
+## Features
 
-## Build and run
+- 80 complete circuit variants selected by the five front-panel parameters
+- 12AX7 / 12AY7 / 12AU7 / 12AT7 Koren triode models
+- 300 V / 120 V plate-supply variants and 10 HI-PASS settings
+- Adaptive oversampling:
+  - 44.1/48 kHz (below 88.2 kHz): **4×**
+  - 88.2/96/176.4/192 kHz: **2×**
+  - both report **15 samples** latency
+- True-bypass-aware engine, NaN guard, parameter automation
+- Embedded iced 0.14 editor using baseview (X11 / NSView / Win32 child)
+- Mono and stereo plugin variants
+
+See [`plugin/OVERSAMPLING.md`](plugin/OVERSAMPLING.md) for the measurements and
+the adaptive policy.
+
+## Build from source
+
+### Prerequisites
+
+- Rust stable (tested with 1.100; iced/baseview require a recent stable)
+- Linux: X11 development libraries and a working `cargo`
+- macOS: Xcode Command Line Tools
+- Windows: Visual Studio 2022 Build Tools (MSVC) + Windows SDK
+- `cargo-nih-plug` for VST3/CLAP bundles:
 
 ```bash
-cd gui/app
-cargo build --release
-cargo run --release
-# or, after building:
-./target/release/tube-heater
-./target/release/tube-heater --picker
+cargo install --git https://github.com/robbert-vdh/nih-plug.git \
+  --rev de42101 cargo-nih-plug --locked
 ```
 
-The app embeds all UI assets. No external image files or runtime downloads are
-needed.
+The project pins `rustomp` v0.1.5 as a git dependency and `nih-plug` at
+`de42101`; a normal Cargo fetch is all that is required. No local `.deps`
+checkout is needed.
 
-## Controls
+### Compile / check
 
-| Control | Interaction |
-|---|---|
-| GAIN | Vertical drag; 240 px full travel |
-| LEVEL | Vertical drag; 120 px full travel |
-| HI-PASS | Click a band label or the centre detent |
-| VOLTAGE | Click the toggle (300V / 120V) |
-| Left tube | Click to open the 4-tube picker; hover and click to select; Esc cancels |
-| Nameplate | Click to open the 2D circuit spotlight; move to follow, click or Esc to return |
+```bash
+cargo check -p tube-heater --features mono
+cargo check -p tube-heater --features stereo
+```
 
-Defaults: **GAIN 50 / LEVEL 50% / HI-PASS FLAT / 300V**.
+### Build plugin bundles
 
-## Layout
+`cargo nih-plug bundle` needs a `bundler.toml` with the desired variant name.
+The repository's helper script builds Mono and Stereo for Linux:
+
+```bash
+./scripts/build-linux.sh
+```
+
+For macOS, the official release uses the `rustomp-mac-plugin` packer (VST3 /
+CLAP / AUv2). Point the script at a packer checkout:
+
+```bash
+RUSTOM_MAC_PACKER=/path/to/rustomp-mac-plugin \
+RUSTOM_ROOT=/path/to/rustomp \
+./scripts/build-macos.sh
+```
+
+For Windows, use MSVC and run `cargo nih-plug bundle` with
+`--target x86_64-pc-windows-msvc` (the release helper is
+`scripts/build-windows.ps1`).
+
+### Regenerating the plugin shell
+
+The generated `plugin/src/generated/` is checked in. Only maintainers need the
+generator. The project patches one generated import to use the adaptive
+`AdaptiveEngine`; `scripts/regen.sh` regenerates and reapplies it, and a test
+guards against an accidental fixed-2×/4× regression:
+
+```bash
+RUSTOM_ROOT=/path/to/rustomp ./scripts/regen.sh
+```
+
+## Repository layout
 
 ```text
-tube-heater/
-├── gui/
-│   ├── app/        Rust/iced app, embedded assets, Cargo project
-│   ├── previews/   reference renders
-│   └── README.md   GUI architecture and asset notes
-├── docs/           GUI ↔ DSP contract and parameter table
-├── dsp/            starting point for the DSP developer
-└── README.md
+circuit/        circuit crate: 80 variants, Stage/Heater/Engine integration
+plugin/         nih-plug plugin: params, editor, adaptive oversampling
+  src/gui14/    iced 0.14 editor (X11 / NSView / Win32 baseview)
+  src/gui_shared/ asset tables shared with the standalone GUI
+  OVERSAMPLING.md adaptive measurements/policy
+gui/app/        original standalone iced GUI design source and assets
+gui/previews/   reference renders
+docs/           GUI↔DSP contract, parameter table, build notes
+vendor/baseview baseview 0.4.2 with the macOS 12 NSTimer fallback
+vendor/...      any local patches (see PATCH.md files)
+scripts/        build/release helpers
 ```
 
-## 2D spotlight
+## Parameters
 
-The circuit screen is not a sequence of 256 prerendered frames. It blends two
-aligned renders at 1024×640:
+| ID | Range | Default |
+|---|---|---|
+| `gain` | 0..1 (percent) | 0.5 |
+| `level` | 0..1 (percent) | 0.5 |
+| `hi_pass` | 0..9 enum (FLAT, 50, 100, 250, 500, 750, 1k, 1k5, 2k, 3k) | 0 (FLAT) |
+| `voltage_300` | bool | true (300 V) |
+| `tube_model` | 0..3 enum (12AX7, 12AY7, 12AU7, 12AT7) | 0 |
 
-```text
-out = ambient × (1 - mask) + userlevel × mask
-```
+## Notes / known limitations
 
-The mask has a red-amber penumbra that increases saturation without adding
-brightness, matching the reference renders. Composition starts from the static
-ambient image and only visits the 260×260 box around the cursor, keeping the
-CPU cost around 1.7 ms/frame.
+- macOS AU discovery uses the system AudioComponentRegistrar cache; after a
+  manual install, log out/reboot or run
+  `sudo killall -9 AudioComponentRegistrar` if a host does not see the AU.
+  VST3/CLAP are unaffected.
+- The editor is fixed at 1024×640; host-driven resizing is not implemented.
+- The standalone GUI under `gui/app` is the design source; the plugin uses the
+  iced 0.14 port under `plugin/src/gui14`.
+- The macOS package is built universal; Windows/Linux packages are x86_64.
 
-See [gui/README.md](gui/README.md) for architecture and asset details.
+## License
 
-## GUI ↔ DSP
-
-The current five parameters are documented in
-[docs/gui-dsp-contract.md](docs/gui-dsp-contract.md) and
-[docs/parameters.json](docs/parameters.json):
-
-`gain`, `level`, `hi_pass`, `voltage_300`, `tube_model`.
-
-The DSP side should be developed under [dsp/](dsp/README.md) and connected after
-its API is stable. The GUI currently has local UI state only.
-
-## Asset provenance
-
-- Panel and control renders: downstream redd17-04 3D material pass.
-- Tube animation frames and picker spots: pre-rendered 2D assets.
-- Circuit spotlight: `spot_uniform_userlevel.png` (lit) and
-  `spot_ambient.png` (unlit), composited into one moving mask.
-- WebP assets are embedded through `include_bytes!`.
-
-## Known limitations
-
-- The panel is a 2° perspective front view, not orthographic.
-- The source assembly is blockout-grade; no PCB, rear hardware or chassis cut-outs.
-- K1/K3 handles are body-only and some control cross-shadows are baked into the
-  base state.
-- The 2D spotlight is a visual approximation, not a per-region relight.
-- Audio, parameter automation, state persistence and plugin packaging are not
-  implemented yet.
+GPL-3.0-or-later. See [`LICENSE`](LICENSE).
