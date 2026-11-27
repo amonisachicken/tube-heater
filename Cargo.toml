@@ -33,3 +33,8 @@ strip = "none"
 # copy uses a 60 Hz NSTimer frame loop instead. See vendor/baseview/PATCH.md.
 [patch.crates-io]
 baseview = { path = "vendor/baseview" }
+
+# rustomp-standalone needs the additive nih-plug host patch (see
+# https://github.com/amonisachicken/rustomp-standalone/blob/main/docs/adr/0002-nih-plug-param-patch.md).
+[patch."https://github.com/robbert-vdh/nih-plug.git"]
+nih_plug = { git = "https://github.com/amonisachicken/nih-plug.git", rev = "9d988faaed8c62b7f54bd98d52ca8cdf862cb788" }

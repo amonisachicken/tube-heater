@@ -75,6 +75,15 @@ iced_baseview = { version = "0.6.0", default-features = false, features = [
 iced_futures = { version = "0.14", features = ["tokio"] }
 raw-window-handle = "0.6"
 
+# Standalone host. Path dependency for local integration; switch to a git tag
+# once rustomp-standalone v0.1.0 is published.
+rustomp-standalone = { git = "https://github.com/amonisachicken/rustomp-standalone", tag = "v0.1.0", optional = true }
+
+[[bin]]
+name = "tube-heater-standalone"
+path = "src/bin/standalone.rs"
+required-features = ["standalone"]
+
 # 界面阶段（S1d）再打开：nih_plug_egui + rustomp-gui
 
 [features]
@@ -86,3 +95,5 @@ stereo = []
 # 有界面时打开（手写的 src/editor.rs 会被 plugin_impl.rs 的钩子调用）
 gui = []
 assert_process_allocs = ["nih_plug/assert_process_allocs"]
+# rustomp-standalone binary (features: add `jack` on Linux release builds)
+standalone = ["dep:rustomp-standalone"]
