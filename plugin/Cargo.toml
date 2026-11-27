@@ -17,6 +17,8 @@ crate-type = ["cdylib", "lib"]
 rustomp-dsp = { workspace = true }
 tube-heater-circuit = { path = "../circuit" }
 nih_plug = { git = "https://github.com/robbert-vdh/nih-plug.git", rev = "de42101" }
+# rustomp-standalone v0.1.0 (see the workspace [patch] for the nih-plug fork).
+rustomp-standalone = { git = "https://github.com/amonisachicken/rustomp-standalone", tag = "v0.1.0", optional = true }
 
 # Windows uses iced 0.14 through iced_baseview 0.6/baseview 0.4.2
 # (Win32 child window).
@@ -74,10 +76,6 @@ iced_baseview = { version = "0.6.0", default-features = false, features = [
 ] }
 iced_futures = { version = "0.14", features = ["tokio"] }
 raw-window-handle = "0.6"
-
-# Standalone host. Path dependency for local integration; switch to a git tag
-# once rustomp-standalone v0.1.0 is published.
-rustomp-standalone = { git = "https://github.com/amonisachicken/rustomp-standalone", tag = "v0.1.0", optional = true }
 
 [[bin]]
 name = "tube-heater-standalone"
