@@ -33,6 +33,8 @@ strip = "none"
 # copy uses a 60 Hz NSTimer frame loop instead. See vendor/baseview/PATCH.md.
 [patch.crates-io]
 baseview = { path = "vendor/baseview" }
+# Patched asio-sys required by the framework's Windows ASIO backend.
+asio-sys = { path = "vendor/asio-sys" }
 
 # rustomp-standalone needs the additive nih-plug host patch (see
 # https://github.com/amonisachicken/rustomp-standalone/blob/main/docs/adr/0002-nih-plug-param-patch.md).

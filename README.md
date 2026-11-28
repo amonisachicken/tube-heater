@@ -1,6 +1,6 @@
 # TUBE HEATER
 
-**Circuit-level tube saturation — AU / VST3 / CLAP for macOS, Windows and Linux.**
+**Circuit-level tube saturation — AU / VST3 / CLAP + standalone for macOS, Windows and Linux.**
 
 Tube Heater models an 80-variant 12AX7 common-cathode stage (10 HI-PASS ×
 2 plate voltages × 4 tube models) with Koren triode models, grid-current
@@ -30,6 +30,48 @@ tar -xJf TubeHeater-*.tar.xz    # macOS / Linux
 ```
 
 Re-scan plugins after installing/restarting the DAW.
+
+## Standalone app
+
+A standalone version is built on
+[`rustomp-standalone`](https://github.com/amonisachicken/rustomp-standalone) v0.3.0.
+It uses the same DSP/editor and adds:
+
+- framework-owned audio settings sidebar (device, sample rate, buffer, L/R routing);
+- fixed stereo plugin layout, with independent L/R hardware input/output channel
+  selection;
+- macOS CoreAudio channel names, WASAPI, and Windows ASIO;
+- persistent `audio.toml` / `state.toml` under the user profile.
+
+The standalone release assets are intentionally separate from the plugin
+release. The current build names are:
+
+| Platform | Standalone package |
+|---|---|
+| Linux x86_64 | `tube-heater-0.1.0-Linux-x86_64.tar.gz` |
+| macOS 11+ universal | `tube-heater-0.1.0-macOS.tar.gz` |
+| Windows 10/11 x64 (ASIO + WASAPI) | `tube-heater-0.1.0-Windows-x86_64-asio.zip` |
+
+See [RELEASE-NOTES-standalone-0.1.0.md](RELEASE-NOTES-standalone-0.1.0.md)
+for hashes, installation and known limitations.
+
+### Build standalone
+
+```bash
+# Linux / macOS (framework tag v0.3.0 is pinned in plugin/Cargo.toml)
+cargo build --release -p tube-heater --features standalone \
+    --bin tube-heater-standalone
+
+# Windows ASIO (MSVC, ASIO SDK, CPAL_ASIO_DIR set)
+cargo build --release -p tube-heater --features standalone,asio \
+    --bin tube-heater-standalone
+```
+
+Packaging helpers:
+
+- Linux: `rustomp-standalone/packaging/linux/make-tar.sh`
+- macOS: `rustomp-standalone/packaging/macos/make-app.sh`
+- Windows: `rustomp-standalone/packaging/windows/make-zip.sh` (use `--asio`)
 
 ## Features
 
@@ -113,12 +155,13 @@ circuit/        circuit crate: 80 variants, Stage/Heater/Engine integration
 plugin/         nih-plug plugin: params, editor, adaptive oversampling
   src/gui14/    iced 0.14 editor (X11 / NSView / Win32 baseview)
   src/gui_shared/ asset tables shared with the standalone GUI
+  assets/      icon used by the standalone packages
   OVERSAMPLING.md adaptive measurements/policy
 gui/app/        original standalone iced GUI design source and assets
 gui/previews/   reference renders
 docs/           GUI↔DSP contract, parameter table, build notes
-vendor/baseview baseview 0.4.2 with the macOS 12 NSTimer fallback
-vendor/...      any local patches (see PATCH.md files)
+vendor/baseview  baseview 0.4.2 with the macOS 12 NSTimer fallback
+vendor/asio-sys  patched asio-sys 0.4.0 for Windows ASIO builds
 scripts/        build/release helpers
 ```
 
