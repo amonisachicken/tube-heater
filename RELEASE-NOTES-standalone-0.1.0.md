@@ -62,7 +62,7 @@ All packages use the 12AU7 application icon.
 - No console window. Data under
   `%USERPROFILE%\.rustomp-standalone\com.honeypieeffects.tube_heater.standalone\`.
 - Unsigned; SmartScreen may warn. VC++ 2015-2022 x64 runtime required if not
-  already installed (see README in the zip).
+  already installed (see README in the archive).
 - ASIO is a trademark of Steinberg Media Technologies GmbH. The ASIO SDK and
   drivers are not included.
 
