@@ -15,9 +15,9 @@ hardware input/output routing.
 
 | Platform | File | SHA256 |
 |---|---|---|
-| Linux x86_64 | `tube-heater-0.1.0-Linux-x86_64.tar.gz` | `78f6c5d31b873388da3fe010eaa94523ab59513681693e13984436035f573dbf` |
-| macOS 11+ universal | `tube-heater-0.1.0-macOS.tar.gz` | `5dde5571938feb07253d18802c66aca3a176bb9c36cb3f7da4d3fca19b7c4d63` |
-| Windows 10/11 x64 | `tube-heater-0.1.0-Windows-x86_64-asio.zip` | `89fbaf14d2030a998bcb9716341f1bff5723c1e5e70e96b0048c5f0b13bdad52` |
+| Linux x86_64 | `tube-heater-0.1.0-Linux-x86_64.tar.xz` | `d5d139c6429da4fe9a9768b293f1a5e9d919956c60838a7a3fba0d5dc3c952f8` |
+| macOS 11+ universal | `tube-heater-0.1.0-macOS.tar.xz` | `b53023b2c9165c69e850d6fbfa7533a634fd2603e61fdffc589b513fb70e6afd` |
+| Windows 10/11 x64 | `tube-heater-0.1.0-Windows-x86_64-asio.7z` | `08715e5366d257549df847402c74f843c15eb04cf9f05bf58088a4dbacf5f315` |
 
 All packages use the 12AU7 application icon.
 

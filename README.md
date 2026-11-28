@@ -48,9 +48,9 @@ release. The current build names are:
 
 | Platform | Standalone package |
 |---|---|
-| Linux x86_64 | `tube-heater-0.1.0-Linux-x86_64.tar.gz` |
-| macOS 11+ universal | `tube-heater-0.1.0-macOS.tar.gz` |
-| Windows 10/11 x64 (ASIO + WASAPI) | `tube-heater-0.1.0-Windows-x86_64-asio.zip` |
+| Linux x86_64 | `tube-heater-0.1.0-Linux-x86_64.tar.xz` |
+| macOS 11+ universal | `tube-heater-0.1.0-macOS.tar.xz` |
+| Windows 10/11 x64 (ASIO + WASAPI) | `tube-heater-0.1.0-Windows-x86_64-asio.7z` |
 
 See [RELEASE-NOTES-standalone-0.1.0.md](RELEASE-NOTES-standalone-0.1.0.md)
 for hashes, installation and known limitations.
