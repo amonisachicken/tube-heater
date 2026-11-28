@@ -1,5 +1,17 @@
 # Changelog
 
+## standalone-v0.1.0 — 2026-11-28
+
+First standalone distribution, separate from the plug-in release.
+
+- Linux x86_64, macOS universal and Windows x86_64 builds.
+- Windows ASIO + WASAPI support via `rustomp-standalone` v0.3.0.
+- Framework-owned audio settings with independent L/R hardware routing.
+- 12AU7 application icon in macOS `.icns`, Linux hicolor and Windows `.exe`
+  resource.
+- macOS ad-hoc signed / not notarized; Windows unsigned.
+- See `RELEASE-NOTES-standalone-0.1.0.md`.
+
 ## v0.1.0 — 2026-11-27
 
 First public release.

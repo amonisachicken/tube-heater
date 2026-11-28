@@ -1,6 +1,6 @@
 # Tube Heater Standalone 0.1.0 — release notes
 
-**Draft — not yet published.**
+Released: 2026-11-28 · tag `standalone-v0.1.0`
 
 First standalone distribution of Tube Heater, built on
 [`rustomp-standalone`](https://github.com/amonisachicken/rustomp-standalone)
