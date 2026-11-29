@@ -88,6 +88,12 @@ All packages use the 12AU7 application icon.
   resource is embedded.
 - Package SHA256 checks pass.
 
+## macOS GateKeeper 放行
+
+如果 macOS 提示“Apple 无法验证 Tube Heater.app”，请下载
+`Tube-Heater-macOS-GateKeeper.pdf`，按其中的“设置 → 隐私与安全性 → 安全性 →
+仍要打开”步骤操作。不要关闭整个 GateKeeper。
+
 ## License
 
 GPL-3.0-or-later. Source: <https://github.com/amonisachicken/tube-heater>.
