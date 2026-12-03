@@ -34,8 +34,8 @@ remain aligned; their audio/GUI behavior is otherwise unchanged.
 SHA256:
 
 ```text
-4d782801b6f750f38ad89d9f1bc6f0f76f0926e3523e581d7b9b26bf42d883c9  TubeHeater-0.1.1-Linux-x86_64.tar.xz
-b09236fe1f30d6c7df7c9c15d60ae8a577c6f10dd5257c9e3e12c0d3568949f8  TubeHeater-0.1.1-macOS-universal.tar.xz
+00378d3d409dcd06521d6081b96ee91c34f81e52faf9cf757dd6aff9f9310886  TubeHeater-0.1.1-Linux-x86_64.tar.xz
+2a03a738b20f05aea3b37de0ee0cc1e4e06b03b77dba12c1bb8eb6e641d1a545  TubeHeater-0.1.1-macOS-universal.tar.xz
 4ad7497378ac0936114b924122c129482e4f8ca9d64c30e04b592d4615add145  TubeHeater-0.1.1-Windows-x64.7z
 ```
 
