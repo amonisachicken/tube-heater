@@ -3561,7 +3561,7 @@ dependencies = [
 
 [[package]]
 name = "tube-heater"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "iced_baseview",
  "iced_futures",
@@ -3575,7 +3575,7 @@ dependencies = [
 
 [[package]]
 name = "tube-heater-circuit"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "rustomp-dsp",
  "rustomp-oracle",

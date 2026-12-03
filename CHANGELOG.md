@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.1.1 — 2026-12-03
+
+Windows-only GUI hotfix.
+
+- Windows VST3/CLAP now use 1x GUI image assets; fixes enlarged/misaligned
+  right-panel tiles and background regions reported in FL Studio 26.
+- macOS/Linux use the original 2x Retina assets and are unchanged.
+- Standalone Windows builds also contain the 1x asset selection.
+
 ## standalone-v0.1.0 — 2026-11-28
 
 First standalone distribution, separate from the plug-in release.
