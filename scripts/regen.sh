@@ -9,6 +9,9 @@ fi
 
 cargo run --quiet --manifest-path "$FRAMEWORK/Cargo.toml" -p rustomp-gen -- "$ROOT"
 
+# Windows uses 1x GUI assets; reapply the selection patch after regeneration.
+python3 "$ROOT/scripts/patch-windows-assets.py" "$ROOT"
+
 python3 - "$ROOT/plugin/src/generated/plugin_impl.rs" <<'PY'
 from pathlib import Path
 import sys

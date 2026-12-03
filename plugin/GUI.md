@@ -204,3 +204,26 @@ are unaffected.
   `.deps/rustomp-linux-plugin`, not in this project.
 - AU discovery on the miniw build machine needs an AudioComponentRegistrar
   refresh (see above).
+
+## Windows 1x GUI assets
+
+The design assets are 2x (`background_2x.webp` 2048×1280; K1 451×447;
+K2 467×409; K3 165×164; toggle 406×452) so they are pixel-exact on Retina
+macOS, where the window scale factor is 2. The tube frame videos are already
+1x (360×640).
+
+On Windows at 1x logical scaling this mixed set produced enlarged rectangular
+background/tile patches: the 2x textures were drawn at their native pixel size
+while the widget boxes stayed at 1x. The fix is a Windows-only 1x asset set:
+
+- `gui/app/assets/ui_1x/` — background 1024×640, K1/K2/K3/toggle at 1x;
+- `gui/app/assets/spot_1x/` — spotlight images 1024×640.
+
+`plugin/src/gui_shared/frames.rs` and `gui/app/src/frames.rs` select these via
+`cfg(target_os = "windows")` macros. `scripts/build-1x-assets.sh` regenerates
+the 1x files from the 2x originals, and
+`scripts/patch-windows-assets.py` reapplies the table patch after
+`scripts/regen.sh` runs `rustomp-gen`.
+
+Verified on Windows 10 22H2 at 100% display scaling: the standalone editor
+renders with the intended panel layout (no enlarged patches).
