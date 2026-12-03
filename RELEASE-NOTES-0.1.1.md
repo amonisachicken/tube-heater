@@ -1,9 +1,9 @@
-# Tube Heater v0.1.1 — Windows GUI hotfix
+# Tube Heater v0.1.1
 
 Released: 2026-12-03 · tag `v0.1.1`
 
-This is a **Windows-only hotfix** for the editor scaling issue reported in
-FL Studio 26 with the VST3/CLAP builds.
+This release rebuilds all three platform packages. The primary fix is the
+Windows VST3/CLAP editor scaling issue reported in FL Studio 26.
 
 ## What changed
 
@@ -18,43 +18,49 @@ Windows now uses a dedicated 1x GUI asset set:
 - K1/K2/K3/toggle tiles at 1x;
 - spotlight images at 1024×640.
 
-The tube frame videos were already 1x. macOS/Linux keep the original 2x
-assets and are unchanged.
+The tube frame videos were already 1x. macOS/Linux keep the 2x Retina assets.
+
+macOS and Linux packages are rebuilt from the same 0.1.1 source so all platforms
+remain aligned; their audio/GUI behavior is otherwise unchanged.
 
 ## Download
 
 | Platform | File | Formats |
 |---|---|---|
+| macOS 11+ universal (x86_64 + arm64) | `TubeHeater-0.1.1-macOS-universal.tar.xz` | AUv2, VST3, CLAP |
 | Windows 10/11 x64 | `TubeHeater-0.1.1-Windows-x64.7z` | VST3, CLAP |
+| Linux x86_64 | `TubeHeater-0.1.1-Linux-x86_64.tar.xz` | VST3, CLAP |
 
 SHA256:
 
 ```text
-7a92d418f1e771203d8ff6859cb8f4080677cb63f244ab28bcdf4a12ef680a71
+4d782801b6f750f38ad89d9f1bc6f0f76f0926e3523e581d7b9b26bf42d883c9  TubeHeater-0.1.1-Linux-x86_64.tar.xz
+b09236fe1f30d6c7df7c9c15d60ae8a577c6f10dd5257c9e3e12c0d3568949f8  TubeHeater-0.1.1-macOS-universal.tar.xz
+4ad7497378ac0936114b924122c129482e4f8ca9d64c30e04b592d4615add145  TubeHeater-0.1.1-Windows-x64.7z
 ```
-
-macOS and Linux users should continue using the v0.1.0 packages; their audio
-and GUI code is unchanged by this hotfix.
 
 ## Install
 
-Run `install.bat` as administrator. It copies:
-
-- VST3 bundles to `C:\Program Files\Common Files\VST3`
-- CLAP bundles to `C:\Program Files\Common Files\CLAP`
-
-Restart FL Studio 26 and rescan plugins. The package contains Mono and Stereo
-VST3/CLAP variants.
+- macOS: run `install.command` (right-click → Open if Gatekeeper asks), or copy
+  the bundles manually. If an AU host does not see the new AU, restart the host
+  or run `sudo killall -9 AudioComponentRegistrar`.
+- Windows: run `install.bat` as administrator; it copies to
+  `C:\Program Files\Common Files\{VST3,CLAP}`.
+- Linux: run `./install.sh`; it installs to `~/.clap` and `~/.vst3`.
+- Restart the DAW and rescan plugins.
 
 ## Validation
 
-- Windows 10 22H2, 100% display scaling: standalone editor rendered with the
-  intended 1x layout (no enlarged/offset panel patches).
-- Windows VST3/CLAP bundles rebuilt from the same source with the 1x asset
-  selection; package SHA256 verified.
-- Linux build and framework tests remain green.
+- Windows 10 22H2, 100% display scaling: standalone editor renders with the
+  intended 1x layout (no enlarged/offset patches).
+- Windows VST3/CLAP bundles rebuilt from the same source; FL Studio 26 is the
+  reported host.
+- macOS universal AU/VST3/CLAP rebuilt and AU smoke-tested by the packer.
+- Linux VST3/CLAP rebuilt.
+- Package SHA256 checks verified.
 
 ## Source
 
 - Fix commit: `ce8f9a9` (`fix(gui): use 1x image assets on Windows`)
+- Release prep: `a8ca6bd`
 - Repo: https://github.com/amonisachicken/tube-heater/tree/standalone
